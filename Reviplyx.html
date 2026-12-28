@@ -444,15 +444,19 @@ OTHER DEALINGS IN THE SOFTWARE.
         padding: 12px;
       }
       .grid[style*="3"] {
-        display: block;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid[style*="3"] .col:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        border-left: none;
       }
       .grid[style*="3"] .col {
         border-top: 1px solid #ddd;
       }
     }
     @media (max-width: 740px) {
-      main,
-      .grid {
+      main {
         display: block;
       }
       aside {
@@ -465,9 +469,15 @@ OTHER DEALINGS IN THE SOFTWARE.
         margin: 0 0 10px;
         padding: 11px;
       }
-      .col + .col {
-        border-left: none;
-        border-top: 1px solid #ddd;
+      .col {
+        padding: 10px 8px;
+      }
+      .col .between {
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .col .body {
+        font-size: 15px;
       }
       header button {
         font-size: 12px;
@@ -521,13 +531,14 @@ OTHER DEALINGS IN THE SOFTWARE.
       </section>
       <section>
         <h2>修订者分组</h2>
+        <small>左侧显示我方版本，右侧显示对方版本。</small>
         <div id="authors"></div>
         <div class="sep"></div>
         <b>还原顺序</b
         ><select id="flow">
           <option value="solo">独立还原</option>
-          <option value="ba">B 组先改 → A 组后改</option>
-          <option value="ab">A 组先改 → B 组后改</option></select
+          <option value="ba">对方先改 → 我方后改</option>
+          <option value="ab">我方先改 → 对方后改</option></select
         ><small id="flowHint"></small>
       </section>
 
@@ -1171,14 +1182,14 @@ OTHER DEALINGS IN THE SOFTWARE.
       trCache = new Map(),
       epoch = 0;
     let modes = {
-        ab: "两组并排",
-        oab: "三方对比",
-        a: "仅 A 组",
-        b: "仅 B 组",
+        ab: "双方并排",
+        aob: "三方对比",
+        a: "仅我方",
+        b: "仅对方",
         o: "原始版本",
         c: "综合版本",
       },
-      labels = { a: "A 组", b: "B 组", o: "原始", c: "综合" },
+      labels = { a: "我方", b: "对方", o: "原始", c: "综合" },
       filters = {
         edited: "有修订",
         dispute: "仅差异",
@@ -1186,7 +1197,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         note: "有批注",
         all: "全部",
       },
-      states = ["待讨论", "采用 A 组", "采用 B 组", "处理中", "已解决"];
+      states = ["待讨论", "采用我方", "采用对方", "处理中", "已解决"];
     function version(r, v) {
       let flow = $("flow").value;
       return r.parts
@@ -1210,9 +1221,9 @@ OTHER DEALINGS IN THE SOFTWARE.
     const norm = (s) => s.replace(/\s+/gu, " ").trim();
     function reason(r) {
       if (!r.diff)
-        return r.marks.length ? "两组文字一致，请核对修订及格式。" : "";
+        return r.marks.length ? "双方文字一致，请核对修订及格式。" : "";
 
-      return "两组文字存在差异";
+      return "双方文字存在差异";
     }
     function rebuild() {
       epoch++;
@@ -1220,7 +1231,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         let r = { ...p, flags: [...p.flags] };
         for (let k of "oabc") r[k] = version(r, k);
         let g = new Set(r.marks.map((m) => groups.get(m.a)));
-        if (g.has("a") && g.has("b")) r.flags.unshift("两组同段");
+        if (g.has("a") && g.has("b")) r.flags.unshift("双方同段");
         if (g.has("skip")) r.flags.push("未分组");
         if (
           g.has("a") &&
@@ -1240,9 +1251,9 @@ OTHER DEALINGS IN THE SOFTWARE.
         return r;
       });
       $("flowHint").textContent = {
-        solo: "两组分别只接受本组及共同基线修订。",
-        ba: "B 组栏先接受 B 组修订；A 组栏在此基础上接受 A 组修订。",
-        ab: "A 组栏先接受 A 组修订；B 组栏在此基础上接受 B 组修订。",
+        solo: "双方各自采用本方和共同基线的修订。",
+        ba: "我方版本包含双方修订，对方版本仅保留对方及共同基线修订。",
+        ab: "对方版本包含双方修订，我方版本仅保留我方及共同基线修订。",
       }[$("flow").value];
       page = 0;
       render();
@@ -1735,7 +1746,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         "</w:tblCellMar></w:tblPr><w:tblGrid>" +
         widths.map((v) => '<w:gridCol w:w="' + v + '"/>').join("") +
         "</w:tblGrid>" +
-        tr(["定位", "A 组版本", "B 组版本", "复核 / 批注 / 备注"], true);
+        tr(["定位", "我方版本", "对方版本", "复核 / 批注 / 备注"], true);
       for (let [i, r] of rows.entries()) {
         let rec = annotations[r.i] || {};
         body += tr(
@@ -1770,8 +1781,8 @@ OTHER DEALINGS IN THE SOFTWARE.
               "位置",
               "复核提示",
               "状态",
-              "A 组",
-              "B 组",
+              "我方",
+              "对方",
               "原始",
               "综合",
               "差异说明",
@@ -1941,8 +1952,8 @@ OTHER DEALINGS IN THE SOFTWARE.
       return office(files, types, "xl/workbook.xml");
     }
     const groupNames = {
-      a: "A 组",
-      b: "B 组",
+      a: "我方",
+      b: "对方",
       both: "共同基线",
       skip: "未分组 / 忽略",
     };
@@ -2032,7 +2043,7 @@ OTHER DEALINGS IN THE SOFTWARE.
     function ready() {
       if (
         [...groups.values()].includes("skip") &&
-        !confirm("仍有未分组修订者，其修改不进入两组版本，继续？")
+        !confirm("仍有未分组修订者，其修改不进入双方版本，继续？")
       )
         return false;
       return true;
@@ -2203,7 +2214,7 @@ OTHER DEALINGS IN THE SOFTWARE.
         "Reviplyx · 叠稿映读",
         `
 <h3>01　打开文档</h3><p>拖入一个保留修订的 .docx 文件（最多 50 MB）。示例中的两位编辑已分组，自己的文档需手动分组。</p>
-<h3>02　还原文本</h3><p>将作者分到 A 组、B 组或共同基线。未分组的改动不会进入两组版本。独立还原适用于同时改稿，先后改稿请选择相应顺序。原始版本拒绝所有修订，综合版本接受全部修订。</p>
+<h3>02　还原文本</h3><p>将作者分到我方、对方或共同基线。并排对比时，我方固定在左，对方固定在右，与作者排列及修改先后无关。未分组的改动不会进入双方版本。独立还原适用于同时改稿，先后改稿请选择相应顺序。原始版本拒绝所有修订，综合版本接受全部修订。</p>
 <h3>03　查看差异</h3><p>切换并排或三方视图，展开段落查看修订和原始批注。编号仅供定位，交叉、嵌套和移动修订请回查原文。</p>
 <h3>04　导出</h3><p>Word 包含当前筛选的所有页。Excel 仅列出筛选中的差异及复核项，并另附全部原始批注。导出文件可能包含作者姓名、文件名及备注，分享前请检查。</p>
 <p>切换文件或关闭页面会清空分组、备注和译文。翻译不随报表导出。自动翻译需浏览器支持，首次使用可能下载语言包。</p>`,
