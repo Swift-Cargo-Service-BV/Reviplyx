@@ -1,0 +1,2214 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 Swift Cargo Service B.V.
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+-->
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Reviplyx · 叠稿映读</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #172e47;
+      background: #f3f6fa;
+      font:
+        14px/1.6 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    select,
+    input[type="search"],
+    textarea {
+      border: 1px solid #d5dee8;
+      border-radius: 8px;
+      background: white;
+      padding: 7px 12px;
+    }
+    button,
+    select,
+    label {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 550;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: #edf4fa;
+      border-color: #94afc7;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #55bfbd;
+    }
+    input {
+      accent-color: #147d79;
+    }
+    header,
+    .row,
+    .between,
+    .actions,
+    .modes,
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .between,
+    header {
+      justify-content: space-between;
+    }
+    header {
+      background: #112841;
+      color: #fff;
+      padding: 16px 3.2%;
+      gap: 15px;
+    }
+    header b {
+      font-size: 19px;
+      letter-spacing: -0.4px;
+    }
+    header button {
+      background: #203951;
+      color: #fff;
+      border-color: #415971;
+    }
+    header button:hover {
+      background: #355671;
+    }
+    button.primary {
+      background: #0b7876;
+      color: white;
+      border: 1px solid #0b7876;
+    }
+    button.primary:hover {
+      background: #50e60;
+    }
+    header button.primary {
+      background: #65deca;
+      color: #082e38;
+    }
+    small,
+    .muted {
+      color: #60748a;
+      font-size: 12px;
+    }
+    .light {
+      color: #c4d5e5;
+      font-size: 12px;
+    }
+    main {
+      max-width: 1760px;
+      margin: auto;
+      padding: 24px 3.2%;
+      display: grid;
+      grid-template-columns: 258px minmax(0, 1fr);
+      gap: 24px;
+    }
+    aside > section,
+    .card,
+    .controls {
+      background: #fff;
+      border: 1px solid #dbe3ec;
+      box-shadow: 0 2px 6px #20354a05;
+      border-radius: 13px;
+      margin: 0 0 15px;
+    }
+    aside > section {
+      padding: 16px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 15px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    aside h2 {
+      margin-bottom: 10px;
+    }
+    .file {
+      font-weight: 650;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+      margin: 7px 0;
+    }
+    .drop {
+      padding: 14px;
+      border: 1px dashed #9cb8c9;
+      border-radius: 10px;
+      background: #f5f9fc;
+    }
+    .drop:hover,
+    body.drag .drop {
+      border-color: teal;
+      background: #def6f3;
+    }
+    aside select,
+    aside button,
+    input[type="search"],
+    textarea {
+      width: 100%;
+    }
+    aside select {
+      margin: 5px 0 10px;
+      padding: 6px;
+    }
+    aside small {
+      display: block;
+      margin: 6px 0;
+    }
+    aside button + button {
+      margin-top: 7px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eff3f8;
+      color: #49627a;
+    }
+    .green,
+    .a {
+      color: #096d65;
+      background: #def5f0;
+    }
+    .blue,
+    .b {
+      color: #325aa6;
+      background: #e6eeff;
+    }
+    .warn {
+      color: #925318;
+      background: #fff0d9;
+    }
+    .top {
+      margin: 1px 0 16px;
+    }
+    .controls {
+      padding: 13px 15px;
+    }
+    .modes {
+      background: #edf1f6;
+      border-radius: 9px;
+      padding: 4px;
+      gap: 3px;
+    }
+    .modes button,
+    .tabs button,
+    .ghost {
+      font-size: 13px;
+      border: 0;
+      background: transparent;
+      color: #48617b;
+      padding: 6px 9px;
+    }
+    .modes button.sel {
+      background: white;
+      color: #133957;
+      box-shadow: 0 1px 4px #16324c22;
+    }
+    .tabs {
+      gap: 4px;
+    }
+    .tabs button.sel {
+      color: #056961;
+      background: #e2f5f3;
+    }
+    label {
+      font-size: 13px;
+    }
+    #query {
+      max-width: 240px;
+      padding: 6px 10px;
+    }
+    .card {
+      overflow: hidden;
+    }
+    .head {
+      padding: 14px 18px;
+      background: #fff;
+      border-bottom: 1px solid #e6ecf2;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    }
+    .col {
+      padding: 16px 18px;
+      min-width: 0;
+    }
+    .col + .col {
+      border-left: 1px solid #e3eaf1;
+    }
+    .body {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin-top: 8px;
+      font:
+        17px/1.75 Cambria,
+        Georgia,
+        "Noto Serif CJK SC",
+        serif;
+      color: #193049;
+    }
+    .body span {
+      border-radius: 3px;
+      padding: 1px 0;
+      font-weight: 600;
+    }
+    .body .o,
+    .body .c {
+      background: #f9edcc;
+    }
+    .reason {
+      border-top: 1px solid #e5ebf1;
+      padding: 11px 17px;
+      background: #fbfcfe;
+      font-size: 13px;
+      color: #496079;
+    }
+    .reason select {
+      font-size: 12px;
+      padding: 4px 7px;
+    }
+    .comment {
+      border-left: 3px solid #cf9a43;
+      background: #fff9ed;
+      padding: 10px;
+      margin: 8px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .tr {
+      background: #f3f7fa;
+      padding: 9px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 72px;
+      margin: 8px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #285881;
+      font-weight: 550;
+    }
+    details {
+      margin-top: 9px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #102a44;
+      color: white;
+      padding: 12px 21px;
+      border-radius: 10px;
+      z-index: 99;
+      max-width: 90vw;
+      box-shadow: 0 6px 20px #0002;
+    }
+    dialog {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 16px 60px #102a4433;
+      max-width: min(740px, 94vw);
+      width: 720px;
+      color: #193049;
+      padding: 24px;
+    }
+    dialog::backdrop {
+      background: #10294277;
+    }
+    dialog p,
+    dialog h3 {
+      margin: 12px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 13px/1.8 inherit;
+    }
+    #notice {
+      font-size: 13px;
+      margin: 0 0 12px;
+      color: #80501a;
+    }
+    #notice:not(:empty) {
+      padding: 10px 14px;
+      background: #fff6e5;
+      border-radius: 9px;
+    }
+    .num {
+      font:
+        600 12px Consolas,
+        monospace;
+      color: #71869b;
+    }
+    .sep {
+      border-top: 1px solid #e5ebf1;
+      margin: 13px 0;
+    }
+    .foot {
+      padding: 8px 0;
+      text-align: center;
+    }
+    .wrap {
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .author {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .head h3 {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.ghost:hover {
+      background: #e8eff5;
+    }
+    .row button {
+      max-width: 100%;
+    }
+    @media (max-width: 990px) {
+      main {
+        grid-template-columns: 215px minmax(0, 1fr);
+        padding: 16px;
+        gap: 13px;
+      }
+      .col {
+        padding: 12px;
+      }
+      .grid[style*="3"] {
+        display: block;
+      }
+      .grid[style*="3"] .col {
+        border-top: 1px solid #ddd;
+      }
+    }
+    @media (max-width: 740px) {
+      main,
+      .grid {
+        display: block;
+      }
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      aside section {
+        min-width: 0;
+        margin: 0 0 10px;
+        padding: 11px;
+      }
+      .col + .col {
+        border-left: none;
+        border-top: 1px solid #ddd;
+      }
+      header button {
+        font-size: 12px;
+      }
+      .light {
+        display: none;
+      }
+      .body {
+        font-size: 16px;
+      }
+      .modes button {
+        padding: 6px;
+      }
+      .top {
+        margin-top: 14px;
+      }
+    }
+  </style>
+  <header>
+    <div class="row">
+      <b>Reviplyx</b><span class="light">叠稿映读 · 文档修订对比</span>
+    </div>
+    <div class="actions">
+      <span class="light">● 本地处理</span><button id="help">使用说明</button
+      ><button class="primary" id="open">＋ 打开 Word</button>
+    </div>
+  </header>
+  <input hidden id="upload" type="file" accept=".docx" />
+  <main>
+    <aside>
+      <section>
+        <div class="between">
+          <b>当前文档</b><span id="demoTag" class="badge green">示例</span>
+        </div>
+        <div
+          class="drop"
+          style="margin-top: 12px"
+          id="drop"
+          tabindex="0"
+          role="button"
+        >
+          <div class="file" id="filename"></div>
+          <small id="stats"></small><small>拖入 .docx 或单击更换</small>
+        </div>
+        <div class="between">
+          <button class="ghost" style="width: auto" id="demo">示例文档</button
+          ><button style="width: auto" class="ghost" id="source">
+            下载原件
+          </button>
+        </div>
+      </section>
+      <section>
+        <h2>修订者分组</h2>
+        <div id="authors"></div>
+        <div class="sep"></div>
+        <b>还原顺序</b
+        ><select id="flow">
+          <option value="solo">独立还原</option>
+          <option value="ba">B 组先改 → A 组后改</option>
+          <option value="ab">A 组先改 → B 组后改</option></select
+        ><small id="flowHint"></small>
+      </section>
+
+      <section>
+        <h2>翻译助手</h2>
+        <select id="direction">
+          <option value="en">English → 简体中文</option>
+          <option value="zh">简体中文 → English</option></select
+        ><button id="translate">翻译当前页</button
+        ><button class="ghost" onclick="manualTranslation()">
+          手动录入译文</button
+        ><small>浏览器本地翻译 · 仅供参考</small>
+      </section>
+    </aside>
+    <div class="wrap">
+      <div class="between top">
+        <div>
+          <h1>段落对比</h1>
+          <p class="muted" id="summary"></p>
+        </div>
+        <div class="row">
+          <button id="word">↓ Word 对照表</button
+          ><button id="excel" class="primary">↓ Excel 差异清单</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="between">
+          <div id="modes" class="modes"></div>
+          <label><input id="hl" type="checkbox" checked /> 高亮差异</label>
+        </div>
+        <div class="sep"></div>
+        <div class="between">
+          <div class="tabs" id="filters"></div>
+          <input
+            id="query"
+            type="search"
+            placeholder="搜索段落、关键词或批注"
+          />
+        </div>
+      </div>
+      <div id="notice"></div>
+      <div id="list"></div>
+      <div id="pages" class="foot"></div>
+    </div>
+  </main>
+  <div id="toast" hidden></div>
+  <dialog id="modal">
+    <div class="between">
+      <h2 id="modalTitle"></h2>
+      <button onclick="$('modal').close()">关闭 ×</button>
+    </div>
+    <div id="inside"></div>
+  </dialog>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      enc = new TextEncoder(),
+      dec = new TextDecoder(),
+      esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (x) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[x],
+        ),
+      xe = (s) =>
+        esc(
+          String(s ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, ""),
+        ).replace(/\r?\n/g, "&#10;");
+    let timer;
+    function toast(s) {
+      $("toast").textContent = s;
+      $("toast").hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => ($("toast").hidden = true), 5500);
+    }
+    function dialog(t, b) {
+      $("modalTitle").textContent = t;
+      $("inside").innerHTML = b;
+      if (!$("modal").open) $("modal").showModal();
+    }
+    function fail(e) {
+      if (e.name !== "AbortError")
+        dialog("操作未完成", "<p>" + esc(e.message || e) + "</p>");
+    }
+    window.onunhandledrejection = (e) => fail(e.reason);
+    const crcTable = Array.from({ length: 256 }, (_, c) => {
+      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+      return c >>> 0;
+    });
+    function crc(a) {
+      let n = -1;
+      for (let b of a) n = crcTable[(n ^ b) & 255] ^ (n >>> 8);
+      return ~n >>> 0;
+    }
+    function join(arr) {
+      let a = new Uint8Array(arr.reduce((n, x) => n + x.length, 0)),
+        p = 0;
+      for (let x of arr) {
+        a.set(x, p);
+        p += x.length;
+      }
+      return a;
+    }
+    function pack(obj) {
+      let local = [],
+        dir = [],
+        off = 0,
+        n = 0;
+      for (let [k, d] of Object.entries(obj)) {
+        if (typeof d === "string") d = enc.encode(d);
+        let name = enc.encode(k),
+          h = new Uint8Array(30),
+          v = new DataView(h.buffer);
+        v.setUint32(0, 0x04034b50, true);
+        v.setUint16(4, 20, true);
+        v.setUint16(6, 2048, true);
+        v.setUint16(12, 0x5c21, true);
+        v.setUint32(14, crc(d), true);
+        v.setUint32(18, d.length, true);
+        v.setUint32(22, d.length, true);
+        v.setUint16(26, name.length, true);
+        let c = new Uint8Array(46),
+          w = new DataView(c.buffer);
+        w.setUint32(0, 0x02014b50, true);
+        w.setUint16(4, 20, true);
+        c.set(h.subarray(4), 6);
+        w.setUint32(42, off, true);
+        local.push(h, name, d);
+        dir.push(c, name);
+        off += 30 + name.length + d.length;
+        n++;
+      }
+      let end = new Uint8Array(22),
+        v = new DataView(end.buffer),
+        cd = join(dir);
+      v.setUint32(0, 0x06054b50, true);
+      v.setUint16(8, n, true);
+      v.setUint16(10, n, true);
+      v.setUint32(12, cd.length, true);
+      v.setUint32(16, off, true);
+      return join([...local, cd, end]);
+    }
+    async function unpack(a, match) {
+      let v = new DataView(a.buffer, a.byteOffset, a.byteLength),
+        u = (i) => v.getUint16(i, true),
+        l = (i) => v.getUint32(i, true),
+        p = a.length - 22,
+        out = Object.create(null),
+        total = 0;
+      while (p >= Math.max(0, a.length - 65558) && l(p) !== 0x06054b50) p--;
+      if (p < 0 || l(p) !== 0x06054b50) throw Error("请使用未加密的 .docx。");
+      let n = u(p + 10);
+      p = l(p + 16);
+      if (n > 8000) throw Error("压缩包项目过多");
+      for (let i = 0; i < n; i++) {
+        if (l(p) !== 0x02014b50) throw Error("压缩包目录异常");
+        let len = u(p + 28),
+          key = dec.decode(a.subarray(p + 46, p + 46 + len)),
+          pos = l(p + 42),
+          method = u(p + 10),
+          size = l(p + 24),
+          comp = l(p + 20),
+          sum = l(p + 16),
+          flag = u(p + 8);
+        p += 46 + len + u(p + 30) + u(p + 32);
+        if (!match.test(key)) continue;
+        if (
+          flag & 1 ||
+          ![0, 8].includes(method) ||
+          key in out ||
+          size > 64e6 ||
+          (total += size) > 100e6
+        )
+          throw Error("不支持加密、重复或超大文件。");
+        let start = pos + 30 + u(pos + 26) + u(pos + 28),
+          raw = a.slice(start, start + comp);
+        if (method === 8) {
+          let reader = new Blob([raw])
+              .stream()
+              .pipeThrough(new DecompressionStream("deflate-raw"))
+              .getReader(),
+            chunks = [],
+            used = 0;
+          while (true) {
+            let { done, value } = await reader.read();
+            if (done) break;
+            if ((used += value.length) > size) {
+              reader.cancel();
+              throw Error("数据大小异常");
+            }
+            chunks.push(value);
+          }
+          raw = join(chunks);
+        }
+        if (raw.length !== size || crc(raw) !== sum)
+          throw Error("文件校验失败，请重新下载原文件。");
+        out[key] = raw;
+      }
+      return out;
+    }
+    function download(data, name) {
+      let link = document.createElement("a");
+      link.href = URL.createObjectURL(
+        new Blob([data], { type: "application/octet-stream" }),
+      );
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    }
+    const all = (x, k) =>
+        x ? Array.from(x.getElementsByTagNameNS("*", k)) : [],
+      child = (x, k) =>
+        x && Array.from(x.children).find((e) => e.localName === k),
+      attr = (x, k = "val") =>
+        x?.getAttribute("w:" + k) ??
+        x?.getAttributeNS(x.namespaceURI, k) ??
+        x?.getAttribute(k) ??
+        "",
+      value = (x, k) => attr(child(x, k));
+    function xml(raw) {
+      if (!raw) return null;
+      let s = (
+        raw[0] === 255 && raw[1] === 254
+          ? new TextDecoder("utf-16le")
+          : raw[0] === 254 && raw[1] === 255
+            ? new TextDecoder("utf-16be")
+            : dec
+      ).decode(raw);
+      if (/<!DOCTYPE|<!ENTITY/i.test(s))
+        throw Error("不能处理含外部实体的文档");
+      let d = new DOMParser().parseFromString(s, "application/xml");
+      if (all(d, "parsererror").length) throw Error("Word XML 格式异常");
+      return d;
+    }
+    function fmt(n, f) {
+      if (/Letter/.test(f)) {
+        let a = "";
+        for (; n > 0; n = Math.floor((n - 1) / 26))
+          a = String.fromCharCode(97 + ((n - 1) % 26)) + a;
+        return f.startsWith("u") ? a.toUpperCase() : a;
+      }
+      if (/Roman/.test(f) && n > 0 && n < 4000) {
+        let s = "";
+        for (let [x, k] of [
+          [1000, "m"],
+          [900, "cm"],
+          [500, "d"],
+          [400, "cd"],
+          [100, "c"],
+          [90, "xc"],
+          [50, "l"],
+          [40, "xl"],
+          [10, "x"],
+          [9, "ix"],
+          [5, "v"],
+          [4, "iv"],
+          [1, "i"],
+        ])
+          while (n >= x) {
+            s += k;
+            n -= x;
+          }
+        return f.startsWith("u") ? s.toUpperCase() : s;
+      }
+      return n;
+    }
+    function numbering(doc, styles) {
+      let major = 0,
+        minor = 0,
+        lastTop = "",
+        abs = new Map(
+          all(doc, "abstractNum").map((x) => [attr(x, "abstractNumId"), x]),
+        ),
+        nums = new Map(),
+        ss = new Map(all(styles, "style").map((x) => [attr(x, "styleId"), x]));
+      for (let num of all(doc, "num")) {
+        let levels = [],
+          counts = [];
+        for (let l of all(abs.get(value(num, "abstractNumId")), "lvl"))
+          levels[+attr(l, "ilvl")] = {
+            f: value(l, "numFmt"),
+            s: Number(value(l, "start") || 1),
+            t: value(l, "lvlText"),
+          };
+        for (let o of all(num, "lvlOverride")) {
+          let t = levels[+attr(o, "ilvl")];
+          if (t && value(o, "startOverride")) {
+            t.s = +value(o, "startOverride");
+            t.restart = true;
+          }
+        }
+        nums.set(attr(num, "numId"), { levels, counts });
+      }
+      return (p) => {
+        let pr = child(p, "pPr"),
+          np = child(pr, "numPr"),
+          st = ss.get(value(pr, "pStyle"));
+        for (let i = 0; i < 8 && st && !np; i++) {
+          np = child(child(st, "pPr"), "numPr");
+          st = ss.get(value(st, "basedOn"));
+        }
+        let data = nums.get(value(np, "numId")),
+          i = +value(np, "ilvl");
+        if (!data || !data.levels[i]) return "";
+        let { levels, counts } = data,
+          t = levels[i],
+          key = value(np, "numId");
+        for (let h = 0; h < i; h++) counts[h] ??= levels[h]?.s ?? 1;
+        counts.length = i + 1;
+        counts[i] = (counts[i] ?? t.s - 1) + 1;
+        if (
+          t.f === "decimal" &&
+          t.t.includes("%1") &&
+          levels[1]?.t.includes("%1.%2")
+        ) {
+          if (i === 0) {
+            if (
+              lastTop &&
+              lastTop !== key &&
+              t.s === 1 &&
+              !t.restart &&
+              counts[0] < major
+            )
+              counts[0] = major + 1;
+            major = counts[0];
+            minor = 0;
+            lastTop = key;
+          } else if (i === 1) {
+            if (
+              major &&
+              counts[0] !== major &&
+              levels[0].s === 1 &&
+              !levels[0].restart
+            ) {
+              counts[0] = major;
+              counts[1] = minor + 1;
+            }
+            minor = counts[1];
+          }
+        }
+        if (["bullet", "none"].includes(t.f)) return "";
+        return t.t.replace(/%([1-9])/g, (_, j) =>
+          fmt(counts[j - 1] ?? levels[j - 1]?.s ?? 1, levels[j - 1]?.f || ""),
+        );
+      };
+    }
+    const revs = new Set(["ins", "del", "moveFrom", "moveTo"]),
+      isRev = (k) =>
+        revs.has(k) ||
+        /PrChange$|^sectPrChange$|^numberingChange$|^cell(Ins|Del|Merge)$/.test(
+          k,
+        ),
+      author = (x) => attr(x, "author") || "未署名";
+    // A parent number only qualifies a real marker. It never labels plain text.
+    function startMarker(raw) {
+      const s = raw
+        .trimStart()
+        .replace(/[（）、．：０-９Ａ-Ｚａ-ｚ]/g, (c) =>
+          c === "、" ? c : String.fromCharCode(c.charCodeAt(0) - 65248),
+        );
+      let hit = s.match(/^第\s*([一二三四五六七八九十百零〇\d.]+)\s*条/);
+      if (hit) return { id: hit[1], size: hit[0].length };
+      if (
+        /^(?:19|20)\d{2}[-./年]|^\d+(?:\.\d+)?\s*(?:%|％|€|\$|days?\b|months?\b|hours?\b|years?\b|天|日内|个月|小时|元)/i.test(
+          s,
+        )
+      )
+        return null;
+      hit = s.match(
+        /^(?:Article[ \t]+|Clause[ \t]+|Section[ \t]+)?((?:\d{1,3}(?:\.\d{1,3})*|[A-Za-z](?:\.\d+)+)(?:\((?:[A-Za-z]|[ivxlcdmIVXLCDM]{2,6}|\d+)\))*)(?:[.、:)](?!\d)|(?=\s|$|[\u4e00-\u9fff]))/i,
+      );
+      if (hit) {
+        if (
+          /^(article|clause|section)\s/i.test(s) &&
+          /^\s+(?:of|shall|is|applies|above|below|requires|provides|means|does|will|may|and|or|has|was)\b/i.test(
+            s.slice(hit[0].length),
+          )
+        )
+          return null;
+        return { id: hit[1], size: hit[0].length };
+      }
+      hit = s.match(
+        /^(\((?:\d{1,3}|[A-Za-z]|[ivxlcdmIVXLCDM]{2,6})\)|(?:[a-zA-Z]|[ivxlcdmIVXLCDM]{2,6})[.)、:](?![A-Za-z]\.)|[a-zA-Z](?=\t| {2,}))/,
+      );
+      if (!hit) return null;
+      return {
+        id: hit[1].startsWith("(")
+          ? hit[1]
+          : "(" + hit[1].replace(/[.)、:]$/, "") + ")",
+        size: hit[0].length,
+      };
+    }
+    function clauseLabel(ref) {
+      return ref ? "编号 " + ref : "";
+    }
+    async function parse(bytes) {
+      const f = await unpack(
+        bytes,
+        /^word\/(document|comments|numbering|styles|header\d*|footer\d*|footnotes|endnotes)\.xml$/,
+      );
+      if (!f["word/document.xml"]) throw Error("没有找到 Word 正文");
+      let rows = [],
+        people = new Map(),
+        notes = new Map(),
+        warnings = new Set(),
+        ct = 0;
+      for (let c of all(xml(f["word/comments.xml"]), "comment")) {
+        let id = attr(c, "id");
+        notes.set(id, {
+          id,
+          who: author(c),
+          date: attr(c, "date"),
+          text: all(c, "p")
+            .map((p) =>
+              all(p, "t")
+                .map((t) => t.textContent)
+                .join(""),
+            )
+            .join("\n"),
+        });
+      }
+      for (let key of Object.keys(f)
+        .filter((n) => !/\/(comments|numbering|styles)\./.test(n))
+        .sort((a, b) =>
+          a === "word/document.xml"
+            ? -1
+            : b === "word/document.xml"
+              ? 1
+              : a.localeCompare(b),
+        )) {
+        let d = xml(f[key]),
+          num = numbering(
+            xml(f["word/numbering.xml"]),
+            xml(f["word/styles.xml"]),
+          ),
+          active = new Set(),
+          section = "",
+          letter = "",
+          schedule = "",
+          place = key
+            .slice(5, -4)
+            .replace(/^document$/, "正文")
+            .replace("header", "页眉")
+            .replace("footer", "页脚")
+            .replace("footnotes", "脚注")
+            .replace("endnotes", "尾注");
+        let seen = new Map();
+        for (let x of all(d, "*")) {
+          let k = x.localName;
+          if (isRev(k)) {
+            let a = author(x);
+            people.set(a, (people.get(a) || 0) + 1);
+            seen.set(x, { a, k, id: attr(x, "id"), date: attr(x, "date") });
+            ct++;
+          }
+          if (
+            [
+              "altChunk",
+              "drawing",
+              "pict",
+              "oMath",
+              "fldChar",
+              "object",
+            ].includes(k)
+          )
+            warnings.add("图片、对象及动态域请对照原件");
+        }
+        let pos = 0;
+        for (let p of all(d, "p")) {
+          pos++;
+          let marks = new Set(),
+            parts = [],
+            cm = new Set(active),
+            flags = new Set(),
+            prefix = [],
+            table = false;
+          for (let x = p.parentElement; x; x = x.parentElement) {
+            if (x.localName === "tc") table = true;
+            if (seen.has(x)) {
+              marks.add(seen.get(x));
+              prefix.push(seen.get(x));
+            }
+            if (x.localName === "tr" || x.localName === "tc") {
+              let pr = child(x, x.localName + "Pr");
+              for (let y of all(pr, "*"))
+                if (seen.has(y)) {
+                  let m = seen.get(y);
+                  marks.add(m);
+                  flags.add("表格结构");
+                  if (revs.has(m.k)) prefix.push(m);
+                }
+            }
+          }
+          function scan(el, stack, meta = false) {
+            for (let x of el.children) {
+              let k = x.localName,
+                m = seen.get(x);
+              if (k === "p" || k === "Fallback") continue;
+              if (k === "commentRangeStart") {
+                active.add(attr(x, "id"));
+                cm.add(attr(x, "id"));
+                continue;
+              }
+              if (k === "commentRangeEnd" || k === "commentReference") {
+                cm.add(attr(x, "id"));
+                if (k === "commentRangeEnd") active.delete(attr(x, "id"));
+                continue;
+              }
+              if (m) {
+                marks.add(m);
+                if (!revs.has(k)) flags.add("格式或结构");
+                if (meta && revs.has(k)) flags.add("段落标记");
+                if (stack.length) flags.add("嵌套修订");
+                if (k.startsWith("move")) flags.add("移位修订");
+              }
+              if (k === "sym") flags.add("特殊符号");
+              if (
+                !meta &&
+                [
+                  "t",
+                  "delText",
+                  "tab",
+                  "br",
+                  "cr",
+                  "noBreakHyphen",
+                  "sym",
+                ].includes(k)
+              ) {
+                let s =
+                  k === "tab"
+                    ? "\t"
+                    : ["br", "cr"].includes(k)
+                      ? "\n"
+                      : k === "noBreakHyphen"
+                        ? "‑"
+                        : k === "sym"
+                          ? "[符号]"
+                          : x.textContent;
+                if (s) parts.push({ s, stack });
+                continue;
+              }
+              if (x.children.length)
+                scan(
+                  x,
+                  m && revs.has(k) ? [...stack, m] : stack,
+                  meta || ["rPr", "pPr", "tblPr", "trPr", "tcPr"].includes(k),
+                );
+            }
+          }
+          scan(p, prefix);
+          let text = parts
+              .map((t) => t.s)
+              .join("")
+              .trim(),
+            auto = num(p);
+          if (!text && !marks.size && !cm.size) continue;
+          let visible = parts
+            .filter(
+              (t) => !t.stack.some((m) => ["del", "moveFrom"].includes(m.k)),
+            )
+            .map((t) => t.s)
+            .join("")
+            .trim();
+          let original = parts
+            .filter(
+              (t) => !t.stack.some((m) => ["ins", "moveTo"].includes(m.k)),
+            )
+            .map((t) => t.s)
+            .join("")
+            .trim();
+          let source = visible || original;
+          const sch = source.match(/^SCHEDULE\s+(\d+)$/i);
+          if (sch || /^SIGNATORIES$/i.test(source)) {
+            section = "";
+            letter = "";
+            schedule = sch ? "Schedule " + sch[1] : "";
+          }
+          const manual = auto ? null : startMarker(source);
+          let code = auto.trim().replace(/[.、:]+$/, "") || manual?.id || "";
+          if (auto && /^(?:[a-zA-Z]|[ivxlcdmIVXLCDM]{2,6})\)?$/.test(code))
+            code = "(" + code.replace(/\)$/, "") + ")";
+          if (!source) code = "";
+          let ref = "";
+          if (code) {
+            if (/^\(\d+\)$/.test(code)) {
+              section = schedule ? schedule + " " + code : code;
+              letter = "";
+              ref = section;
+            } else if (/^\([a-zA-Z]+\)$/.test(code)) {
+              let level = +value(child(child(p, "pPr"), "numPr"), "ilvl");
+              let roman =
+                /^\([ivxlcdmIVXLCDM]+\)$/.test(code) &&
+                (auto
+                  ? level >= 3
+                  : !!letter && letter.toLowerCase() !== "(h)");
+              ref = section + (roman ? letter : "") + code;
+              if (!roman) letter = code;
+            } else {
+              ref = code;
+              let hierarchy = code.match(/^([^()]+)(\([a-zA-Z]\))?/);
+              section = hierarchy?.[1] || code;
+              letter = hierarchy?.[2] || "";
+            }
+          }
+          let loc = place + (table ? " · 表格" : "") + " P" + pos;
+          rows.push({
+            i: rows.length,
+            ref,
+            loc,
+            strip: manual?.size || 0,
+            parts,
+            marks: [...marks],
+            cm: [...cm].map((id) => notes.get(id)).filter(Boolean),
+            flags: [...flags],
+            auto: !!auto,
+          });
+        }
+      }
+      if (!rows.length) throw Error("未找到可读的段落");
+      return { rows, people, notes, ct, warnings: [...warnings] };
+    }
+    let model,
+      bytes,
+      filename,
+      groups = new Map(),
+      annotations = {},
+      data = [],
+      filtered = [],
+      current = [],
+      mode = "ab",
+      filter = "edited",
+      page = 0,
+      per = 20,
+      showTr = false,
+      trCache = new Map(),
+      epoch = 0;
+    let modes = {
+        ab: "两组并排",
+        oab: "三方对比",
+        a: "仅 A 组",
+        b: "仅 B 组",
+        o: "原始版本",
+        c: "综合版本",
+      },
+      labels = { a: "A 组", b: "B 组", o: "原始", c: "综合" },
+      filters = {
+        edited: "有修订",
+        dispute: "仅差异",
+        risk: "需复核",
+        note: "有批注",
+        all: "全部",
+      },
+      states = ["待讨论", "采用 A 组", "采用 B 组", "处理中", "已解决"];
+    function version(r, v) {
+      let flow = $("flow").value;
+      return r.parts
+        .filter((t) =>
+          t.stack.every((m) => {
+            let party = groups.get(m.a),
+              ok =
+                v === "c" ||
+                party === "both" ||
+                party === v ||
+                (flow === "ba" && v === "a" && party === "b") ||
+                (flow === "ab" && v === "b" && party === "a");
+            if (v === "o") ok = false;
+            return ["ins", "moveTo"].includes(m.k) ? ok : !ok;
+          }),
+        )
+        .map((t) => t.s)
+        .join("")
+        .trim();
+    }
+    const norm = (s) => s.replace(/\s+/gu, " ").trim();
+    function reason(r) {
+      if (!r.diff)
+        return r.marks.length ? "两组文字一致，请核对修订及格式。" : "";
+
+      return "两组文字存在差异";
+    }
+    function rebuild() {
+      epoch++;
+      data = model.rows.map((p) => {
+        let r = { ...p, flags: [...p.flags] };
+        for (let k of "oabc") r[k] = version(r, k);
+        let g = new Set(r.marks.map((m) => groups.get(m.a)));
+        if (g.has("a") && g.has("b")) r.flags.unshift("两组同段");
+        if (g.has("skip")) r.flags.push("未分组");
+        if (
+          g.has("a") &&
+          g.has("b") &&
+          r.parts.some(
+            (t, i) =>
+              i &&
+              t.stack.length &&
+              r.parts[i - 1].stack.length &&
+              groups.get(t.stack[0].a) !==
+                groups.get(r.parts[i - 1].stack[0].a),
+          )
+        )
+          r.flags.unshift("交叉修订");
+        r.diff = norm(r.a) !== norm(r.b);
+        r.hint = reason(r);
+        return r;
+      });
+      $("flowHint").textContent = {
+        solo: "两组分别只接受本组及共同基线修订。",
+        ba: "B 组栏先接受 B 组修订；A 组栏在此基础上接受 A 组修订。",
+        ab: "A 组栏先接受 A 组修订；B 组栏在此基础上接受 B 组修订。",
+      }[$("flow").value];
+      page = 0;
+      render();
+    }
+    function edits(r) {
+      return r.marks.length > 0;
+    }
+    const tests = {
+      edited: edits,
+      dispute: (r) => r.diff,
+      risk: (r) => r.flags.length > 0,
+      note: (r) => r.cm.length > 0,
+      all: () => true,
+    };
+    function token(s) {
+      return (
+        s.match(
+          /\s+|[\p{Script=Han}]|(?:[^\W\d_]|[À-ž])+|\d+(?:[.,]\d+)*%?|./gu,
+        ) || []
+      );
+    }
+    function highlight(a, b, k) {
+      if (!$("hl").checked || a === b) return esc(a);
+      let x = token(a),
+        y = token(b),
+        n = x.length,
+        m = y.length;
+      if (n * m > 1500000 || n + m > 12000) {
+        let l = 0,
+          h = 0;
+        while (l < n && l < m && x[l] === y[l]) l++;
+        while (h < n - l && h < m - l && x[n - 1 - h] === y[m - 1 - h]) h++;
+        return (
+          esc(x.slice(0, l).join("")) +
+          '<span class="' +
+          k +
+          '">' +
+          esc(x.slice(l, n - h).join("")) +
+          "</span>" +
+          esc(x.slice(n - h).join(""))
+        );
+      }
+      let dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--)
+        for (let j = m - 1; j >= 0; j--)
+          dp[i][j] =
+            x[i] === y[j]
+              ? 1 + dp[i + 1][j + 1]
+              : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      let s = "",
+        buf = "",
+        flush = () => {
+          if (buf) s += '<span class="' + k + '">' + esc(buf) + "</span>";
+          buf = "";
+        };
+      for (let i = 0, j = 0; i < n;) {
+        if (x[i] === y[j]) {
+          flush();
+          s += esc(x[i++]);
+          j++;
+        } else if (j === m || dp[i + 1][j] >= dp[i][j + 1]) buf += x[i++];
+        else j++;
+      }
+      flush();
+      return s;
+    }
+    const commentsHTML = (ns) =>
+      ns
+        .map(
+          (n) =>
+            '<div class="comment"><b>' +
+            esc(n.who) +
+            "</b>  " +
+            esc(n.date.slice(0, 10)) +
+            " · #" +
+            esc(n.id) +
+            "\n" +
+            esc(n.text) +
+            "</div>",
+        )
+        .join("");
+    function card(r) {
+      let id = r.i,
+        rec = annotations[id] || {},
+        raw = r.c || r.a || r.b || r.o,
+        short = raw.slice(r.strip).trimStart().split("\n")[0],
+        title = short.length < 65 ? short : short.slice(0, 42) + "…";
+      let sameTitle =
+        raw.includes("\n") &&
+        [r.o, r.a, r.b, r.c].every(
+          (txt) => txt.split("\n")[0] === raw.split("\n")[0],
+        ) &&
+        raw.split("\n")[0].length < 65 &&
+        r.ref;
+      let display = (s) => (sameTitle ? s.slice(s.indexOf("\n") + 1) : s);
+      let cols = Array.from(mode, (k) => {
+        let other = { a: "b", b: "a", o: "c", c: "o" }[k],
+          tr = trCache.get($("direction").value + r[k]);
+        return (
+          '<div class="col"><div class="between"><span class="badge ' +
+          k +
+          '">' +
+          labels[k] +
+          '版本</span><button class="ghost" onclick="copyText(' +
+          id +
+          ",'" +
+          k +
+          "')\">复制" +
+          labels[k] +
+          '</button></div><div class="body">' +
+          (r[k]
+            ? highlight(display(r[k]), display(r[other]), k)
+            : "<small>此版本无文字</small>") +
+          "</div>" +
+          (showTr && tr ? '<div class="tr">' + esc(tr) + "</div>" : "") +
+          "</div>"
+        );
+      }).join("");
+      return (
+        '<article class="card" id="r' +
+        id +
+        '"><div class="head between"><div class="row"><span class="num">' +
+        esc(r.loc) +
+        "</span>" +
+        (r.ref
+          ? '<span class="badge blue clause">' +
+            esc(clauseLabel(r.ref)) +
+            "</span>"
+          : "") +
+        "<h3>" +
+        esc(title || (r.ref ? "" : "结构变更")) +
+        '</h3></div><div class="row">' +
+        r.flags
+          .map((t) => '<span class="badge warn">' + t + "</span>")
+          .join("") +
+        (r.cm.length
+          ? '<span class="badge">批注 ' + r.cm.length + "</span>"
+          : "") +
+        '</div></div><div class="grid" style="--n:' +
+        mode.length +
+        '">' +
+        cols +
+        '</div><div class="reason"><div class="between"><b>' +
+        esc(r.hint || "原文") +
+        '</b><select aria-label="对比状态" onchange="record(' +
+        id +
+        ",'state',this.value)\">" +
+        states
+          .map(
+            (t) =>
+              "<option " +
+              (rec.state === t ? "selected" : "") +
+              ">" +
+              t +
+              "</option>",
+          )
+          .join("") +
+        "</select></div><details " +
+        (rec.note ? "open" : "") +
+        "><summary>修订明细 · " +
+        r.marks.length +
+        "　批注 · " +
+        r.cm.length +
+        "　对比备注</summary>" +
+        commentsHTML(r.cm) +
+        '<div class="wrap">' +
+        r.marks
+          .map(
+            (m) =>
+              "<div><b>" +
+              esc(m.a) +
+              "</b>　" +
+              esc(
+                { ins: "插入", del: "删除", moveFrom: "移出", moveTo: "移入" }[
+                  m.k
+                ] || m.k,
+              ) +
+              " #" +
+              esc(m.id) +
+              "　" +
+              esc(m.date.slice(0, 10)) +
+              "　" +
+              esc(
+                r.parts
+                  .filter((t) => t.stack.includes(m))
+                  .map((t) => t.s)
+                  .join(""),
+              ) +
+              "</div>",
+          )
+          .join("") +
+        '</div><textarea placeholder="添加本段备注…" oninput="record(' +
+        id +
+        ",'note',this.value)\">" +
+        esc(rec.note) +
+        "</textarea></details></div></article>"
+      );
+    }
+    let dirty = false;
+    function record(i, k, v) {
+      (annotations[i] ??= {})[k] = v;
+      dirty = true;
+    }
+    function render() {
+      let q = $("query").value.toLowerCase().trim(),
+        set = data.filter(
+          (r) =>
+            !q ||
+            [
+              r.loc,
+              r.ref,
+              clauseLabel(r.ref),
+              r.a,
+              r.b,
+              r.c,
+              r.o,
+              ...r.cm.map((n) => n.text + " " + n.who),
+              ...r.marks.map((m) => m.a),
+              annotations[r.i]?.note,
+            ]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
+        );
+      filtered = set.filter(tests[filter]);
+      page = Math.min(page, Math.max(0, Math.ceil(filtered.length / per) - 1));
+      current = filtered.slice(page * per, (page + 1) * per);
+      $("summary").textContent =
+        data.length +
+        " 个段落　·　" +
+        data.filter((r) => r.diff).length +
+        " 处文字差异　·　" +
+        data.filter(tests.risk).length +
+        " 处需复核";
+      $("modes").innerHTML = Object.entries(modes)
+        .map(
+          ([v, s]) =>
+            '<button class="' +
+            (v === mode ? "sel" : "") +
+            '" onclick="mode=\'' +
+            v +
+            "';render()\">" +
+            s +
+            "</button>",
+        )
+        .join("");
+      $("filters").innerHTML = Object.entries(filters)
+        .map(
+          ([v, s]) =>
+            '<button class="' +
+            (v === filter ? "sel" : "") +
+            '" onclick="filter=\'' +
+            v +
+            "';page=0;render()\">" +
+            s +
+            " " +
+            set.filter(tests[v]).length +
+            "</button>",
+        )
+        .join("");
+      $("notice").textContent = [
+        data.some(tests.risk)
+          ? "需复核项为推算文本。交叉、嵌套、移动或段落标记可能无法还原历史快照。"
+          : "",
+        ...model.warnings,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      $("list").innerHTML =
+        current.map(card).join("") ||
+        "<section class=\"controls\">当前筛选没有段落。<button onclick=\"filter='all';$('query').value='';render()\">显示全文</button></section>";
+      $("pages").innerHTML =
+        "<button " +
+        (!page ? "disabled" : "") +
+        ' onclick="page--;render();scrollTo(0,0)">上一页</button>　' +
+        (page + 1) +
+        " / " +
+        Math.max(1, Math.ceil(filtered.length / per)) +
+        "　<button " +
+        ((page + 1) * per >= filtered.length ? "disabled" : "") +
+        ' onclick="page++;render();scrollTo(0,0)">下一页</button>';
+    }
+    async function copyText(i, k) {
+      let s = data[i][k];
+      try {
+        await navigator.clipboard.writeText(s);
+        toast("已复制" + labels[k] + "文字");
+      } catch {
+        dialog("请手动复制", "<textarea>" + esc(s) + "</textarea>");
+      }
+    }
+    const ns = "http://schemas.openxmlformats.org/",
+      wp = ns + "wordprocessingml/2006/main",
+      ss = ns + "spreadsheetml/2006/main",
+      rn = ns + "officeDocument/2006/relationships",
+      decl = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    function rels(entries) {
+      return (
+        decl +
+        '<Relationships xmlns="' +
+        ns +
+        'package/2006/relationships">' +
+        entries
+          .map(
+            ([t, v], i) =>
+              '<Relationship Id="rId' +
+              (i + 1) +
+              '" Type="' +
+              rn +
+              "/" +
+              t +
+              '" Target="' +
+              v +
+              '"/>',
+          )
+          .join("") +
+        "</Relationships>"
+      );
+    }
+    function office(files, types, main) {
+      files["_rels/.rels"] = rels([["officeDocument", main]]);
+      files["[Content_Types].xml"] =
+        decl +
+        '<Types xmlns="' +
+        ns +
+        'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        Object.entries(types)
+          .map(
+            ([k, t]) =>
+              '<Override PartName="/' +
+              k +
+              '" ContentType="application/vnd.openxmlformats-officedocument.' +
+              t +
+              '+xml"/>',
+          )
+          .join("") +
+        "</Types>";
+      return pack(files);
+    }
+    function docx(body, comments = "") {
+      let files = {
+          "word/document.xml":
+            decl +
+            '<w:document xmlns:w="' +
+            wp +
+            '"><w:body>' +
+            body +
+            '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="850" w:bottom="850" w:left="850" w:right="850"/></w:sectPr></w:body></w:document>',
+        },
+        types = { "word/document.xml": "wordprocessingml.document.main" };
+      if (comments) {
+        files["word/comments.xml"] =
+          decl +
+          '<w:comments xmlns:w="' +
+          wp +
+          '">' +
+          comments +
+          "</w:comments>";
+        files["word/_rels/document.xml.rels"] = rels([
+          ["comments", "comments.xml"],
+        ]);
+        types["word/comments.xml"] = "wordprocessingml.comments";
+      }
+      return office(files, types, "word/document.xml");
+    }
+    function demoDoc() {
+      let id = 0,
+        t = (s, k = "t") =>
+          "<w:r><w:" +
+          k +
+          ' xml:space="preserve">' +
+          xe(s) +
+          "</w:" +
+          k +
+          "></w:r>",
+        change = (a, from, to) =>
+          ["del", "ins"]
+            .map(
+              (k, j) =>
+                "<w:" +
+                k +
+                ' w:id="' +
+                ++id +
+                '" w:author="' +
+                a +
+                '">' +
+                t(j ? to : from, j ? "t" : "delText") +
+                "</w:" +
+                k +
+                ">",
+            )
+            .join(""),
+        a = (f, s) => change("Editor A", f, s),
+        b = (f, s) => change("Editor B", f, s),
+        p = (s) => "<w:p>" + s + "</w:p>";
+      return docx(
+        p(t("Field Notes · Workshop Plan")) +
+          p(
+            t("1.1 Schedule\nThe session starts at ") +
+              a("09:00", "10:00") +
+              t(" and lasts ") +
+              b("45 minutes", "60 minutes") +
+              t("."),
+          ) +
+          p(
+            t("1.2 Location\n") +
+              '<w:commentRangeStart w:id="0"/>' +
+              t("Meet in ") +
+              b("Studio 1", "Studio 2") +
+              t(".") +
+              '<w:commentRangeEnd w:id="0"/><w:r><w:commentReference w:id="0"/></w:r>',
+          ) +
+          p(t("2.1 材料准备\n每组领取") + a("两张", "三张") + t("草图纸。")) +
+          p(
+            t("2.2 展示安排\n请在") +
+              b("上午", "下午") +
+              a("分享", "展示") +
+              t("小组作品。"),
+          ) +
+          p(t("请在离场时带走个人物品。")),
+        '<w:comment w:id="0" w:author="Editor A">' +
+          p(t("请同步更新入口指示牌。")) +
+          "</w:comment>",
+      );
+    }
+    const commentsFor = (r) =>
+        r.cm.map((n) => n.who + " · " + n.text).join("\n"),
+      flowName = () => $("flow").selectedOptions[0].textContent;
+    function docReport(rows) {
+      const p = (s, size = 20, color = "20394D", bold = false) =>
+        '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:eastAsia="Microsoft YaHei"/>' +
+        (bold ? "<w:b/>" : "") +
+        '<w:color w:val="' +
+        color +
+        '"/><w:sz w:val="' +
+        size +
+        '"/></w:rPr>' +
+        String(s)
+          .split("\n")
+          .map((s) => '<w:t xml:space="preserve">' + xe(s) + "</w:t>")
+          .join("<w:br/>") +
+        "</w:r></w:p>";
+      let widths = [1840, 4920, 4920, 3400],
+        tr = (arr, head = false, odd = false) =>
+          "<w:tr>" +
+          (head ? "<w:trPr><w:tblHeader/></w:trPr>" : "") +
+          arr
+            .map(
+              (v, i) =>
+                '<w:tc><w:tcPr><w:tcW w:w="' +
+                widths[i] +
+                '" w:type="dxa"/><w:shd w:fill="' +
+                (head ? "143451" : odd ? "EEF5F8" : "FAFCFE") +
+                '"/></w:tcPr>' +
+                p(
+                  v,
+                  head ? 21 : 19,
+                  head ? "FFFFFF" : i === 1 ? "08645F" : "213953",
+                  head,
+                ) +
+                "</w:tc>",
+            )
+            .join("") +
+          "</w:tr>";
+      let body =
+        p("Reviplyx · 文档修订对照表", 32, "123350", true) +
+        p(
+          filename +
+            "    ·    " +
+            flowName() +
+            "    ·    " +
+            rows.length +
+            " 段",
+        ) +
+        p(
+          [...groups]
+            .map(([a, g]) => a + " → " + groupNames[g])
+            .join("    /    "),
+          18,
+        ) +
+        p(
+          "编号仅供定位。交叉修订和结构变更须回查原件。批注以文字列出，原始修订与批注保存在源文件。",
+          18,
+          "935615",
+        ) +
+        '<w:tbl><w:tblPr><w:tblW w:w="15080" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar>' +
+        ["top", "left", "bottom", "right"]
+          .map((n) => "<w:" + n + ' w:w="100" w:type="dxa"/>')
+          .join("") +
+        "</w:tblCellMar></w:tblPr><w:tblGrid>" +
+        widths.map((v) => '<w:gridCol w:w="' + v + '"/>').join("") +
+        "</w:tblGrid>" +
+        tr(["定位", "A 组版本", "B 组版本", "复核 / 批注 / 备注"], true);
+      for (let [i, r] of rows.entries()) {
+        let rec = annotations[r.i] || {};
+        body += tr(
+          [
+            [clauseLabel(r.ref), r.loc].filter(Boolean).join("\n"),
+            r.a || "—",
+            r.b || "—",
+            [
+              ...r.flags,
+              r.hint,
+              rec.state || states[0],
+              rec.note,
+              commentsFor(r),
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          ],
+          false,
+          i % 2,
+        );
+      }
+      return docx(body + "</w:tbl>");
+    }
+    function xlsx(rows) {
+      let sheets = [
+        [
+          "修订差异",
+          [17, 19, 23, 21, 52, 52, 40, 40, 35, 34, 32],
+          [
+            [
+              "段落",
+              "位置",
+              "复核提示",
+              "状态",
+              "A 组",
+              "B 组",
+              "原始",
+              "综合",
+              "差异说明",
+              "对比备注",
+              "原始批注",
+            ],
+            ...rows.map((r) => [
+              r.ref,
+              r.loc,
+              r.flags.join("、"),
+              annotations[r.i]?.state || states[0],
+              r.a,
+              r.b,
+              r.o,
+              r.c,
+              r.hint,
+              annotations[r.i]?.note || "",
+              commentsFor(r),
+            ]),
+          ],
+        ],
+        [
+          "全部批注",
+          [12, 28, 25, 90],
+          [
+            ["编号", "作者", "日期", "批注"],
+            ...[...model.notes.values()].map((n) => [
+              n.id,
+              n.who,
+              n.date,
+              n.text,
+            ]),
+          ],
+        ],
+        [
+          "还原设置",
+          [34, 60],
+          [
+            ["源文件", filename],
+            ["顺序", flowName()],
+            [
+              "说明",
+              "差异表按当前筛选保留文字差异或需复核项。超长单元格拆至续行。",
+            ],
+            ...[...groups].map(([a, g]) => [a, groupNames[g]]),
+          ],
+        ],
+      ];
+      let files = {},
+        types = {
+          "xl/workbook.xml": "spreadsheetml.sheet.main",
+          "xl/styles.xml": "spreadsheetml.styles",
+        },
+        relsData = [];
+      files["xl/workbook.xml"] =
+        decl +
+        '<workbook xmlns="' +
+        ss +
+        '" xmlns:r="' +
+        rn +
+        '"><sheets>' +
+        sheets
+          .map(
+            ([s], i) =>
+              '<sheet name="' +
+              s +
+              '" sheetId="' +
+              (i + 1) +
+              '" r:id="rId' +
+              (i + 1) +
+              '"/>',
+          )
+          .join("") +
+        "</sheets></workbook>";
+      files["xl/styles.xml"] =
+        decl +
+        '<styleSheet xmlns="' +
+        ss +
+        '"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF163957"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2">' +
+        [0, 1]
+          .map(
+            (i) =>
+              '<xf numFmtId="0" fontId="' +
+              i +
+              '" fillId="' +
+              i * 2 +
+              '" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>',
+          )
+          .join("") +
+        '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+      sheets.forEach(([s, widths, values], i) => {
+        let path = "worksheets/sheet" + (i + 1) + ".xml";
+        relsData.push(["worksheet", path]);
+        types["xl/" + path] = "spreadsheetml.worksheet";
+        let lines = values.flatMap((row) => {
+          let ch = row.map((x) => String(x).match(/[\s\S]{1,15000}/gu) || [""]);
+          return Array.from(
+            { length: Math.max(...ch.map((a) => a.length)) },
+            (_, j) => ch.map((a, k) => a[j] ?? (k === 0 ? "续行" : "")),
+          );
+        });
+        files["xl/" + path] =
+          decl +
+          '<worksheet xmlns="' +
+          ss +
+          '"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>' +
+          widths
+            .map(
+              (w, j) =>
+                '<col min="' +
+                (j + 1) +
+                '" max="' +
+                (j + 1) +
+                '" width="' +
+                w +
+                '" customWidth="1"/>',
+            )
+            .join("") +
+          "</cols><sheetData>" +
+          lines
+            .map(
+              (r, j) =>
+                '<row r="' +
+                (j + 1) +
+                '" ht="' +
+                (j
+                  ? Math.min(
+                      400,
+                      Math.max(
+                        58,
+                        ...r.map(
+                          (v, k) =>
+                            20 *
+                            (1 +
+                              v.split("\n").length +
+                              Math.ceil((v.length * 1.35) / widths[k])),
+                        ),
+                      ),
+                    )
+                  : 30) +
+                '" customHeight="1">' +
+                r
+                  .map(
+                    (v, k) =>
+                      '<c r="' +
+                      String.fromCharCode(65 + k) +
+                      (j + 1) +
+                      '" s="' +
+                      (j ? 0 : 1) +
+                      '" t="inlineStr"><is><t xml:space="preserve">' +
+                      xe(v) +
+                      "</t></is></c>",
+                  )
+                  .join("") +
+                "</row>",
+            )
+            .join("") +
+          '</sheetData><autoFilter ref="A1:' +
+          String.fromCharCode(64 + widths.length) +
+          lines.length +
+          '"/></worksheet>';
+      });
+      files["xl/_rels/workbook.xml.rels"] = rels([
+        ...relsData,
+        ["styles", "styles.xml"],
+      ]);
+      return office(files, types, "xl/workbook.xml");
+    }
+    const groupNames = {
+      a: "A 组",
+      b: "B 组",
+      both: "共同基线",
+      skip: "未分组 / 忽略",
+    };
+    async function loadDoc(buf, name, demo = false) {
+      if (buf.length > 50e6) throw Error("原文件限 50 MB 以内");
+      let m = await parse(buf);
+      if (dirty && !confirm("切换文件会清除当前分组及备注，继续？")) return;
+      bytes = buf;
+      model = m;
+      filename = String(name).split(/[\\/]/).pop();
+      groups = new Map();
+      annotations = {};
+      dirty = false;
+      showTr = false;
+      trCache.clear();
+      $("translate").textContent = "翻译当前页";
+      $("query").value = "";
+      $("flow").value = "solo";
+      mode = "ab";
+      filter = m.ct ? "edited" : "all";
+      for (let a of m.people.keys())
+        groups.set(a, demo ? (a === "Editor A" ? "a" : "b") : "skip");
+
+      $("filename").textContent = filename;
+      $("demoTag").textContent = demo ? "示例" : "DOCX";
+      $("stats").textContent =
+        m.people.size + " 位修订者 · " + m.ct + " 条修订";
+      $("authors").innerHTML =
+        [...groups]
+          .map(
+            ([a, g], i) =>
+              '<div class="author">' +
+              esc(a) +
+              " · " +
+              m.people.get(a) +
+              '</div><select aria-label="修订者分组 ' +
+              (i + 1) +
+              '" onchange="regroup(' +
+              i +
+              ',this.value)">' +
+              Object.entries(groupNames)
+                .map(
+                  ([v, s]) =>
+                    '<option value="' +
+                    v +
+                    '" ' +
+                    (v === g ? "selected" : "") +
+                    ">" +
+                    s +
+                    "</option>",
+                )
+                .join("") +
+              "</select>",
+          )
+          .join("") ||
+        "<small>未找到未接受的修订。已接受的修订无法逆推。</small>";
+      rebuild();
+      if (!demo && m.ct) toast("请先在左侧分配修订者。");
+    }
+    function regroup(i, v) {
+      groups.set([...groups.keys()][i], v);
+      dirty = true;
+      rebuild();
+    }
+    $("flow").onchange = () => {
+      dirty = true;
+      rebuild();
+    };
+    $("hl").onchange = render;
+    $("query").oninput = () => {
+      page = 0;
+      render();
+    };
+    $("drop").onclick = $("open").onclick = () => $("upload").click();
+    $("drop").onkeydown = (e) => {
+      if (e.key === "Enter") $("upload").click();
+    };
+    $("demo").onclick = () => loadDoc(demoDoc(), "Workshop-Plan.docx", true);
+    $("source").onclick = () => download(bytes, filename);
+
+    function stem() {
+      return filename
+        .replace(/\.docx$/i, "")
+        .replace(/[<>:"/\\|?*\x00-\x1f]/g, "_")
+        .slice(0, 65);
+    }
+    function ready() {
+      if (
+        [...groups.values()].includes("skip") &&
+        !confirm("仍有未分组修订者，其修改不进入两组版本，继续？")
+      )
+        return false;
+      return true;
+    }
+    $("word").onclick = () => {
+      if (!filtered.length) return toast("请调整筛选条件");
+      if (ready()) download(docReport(filtered), stem() + "_对照.docx");
+    };
+    $("excel").onclick = () => {
+      let rows = filtered.filter((r) => r.diff || r.flags.length);
+      if (!rows.length) return toast("当前筛选没有差异或复核项");
+      if (ready()) download(xlsx(rows), stem() + "_差异.xlsx");
+    };
+
+    async function readFile(file) {
+      if (!file) return;
+      if (file.size > 50e6) throw Error("文件过大");
+      let a = new Uint8Array(await file.arrayBuffer());
+      if (!/\.docx$/i.test(file.name)) throw Error("请先另存为 .docx");
+      await loadDoc(a, file.name);
+    }
+    $("upload").onchange = (e) => {
+      let f = e.target.files[0];
+      e.target.value = "";
+      readFile(f);
+    };
+    window.ondragover = (e) => {
+      e.preventDefault();
+      document.body.classList.add("drag");
+    };
+    window.ondragleave = () => document.body.classList.remove("drag");
+    window.ondrop = (e) => {
+      e.preventDefault();
+      document.body.classList.remove("drag");
+      readFile(e.dataTransfer.files[0]);
+    };
+    window.onbeforeunload = (e) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    let engine, lang;
+    $("direction").onchange = () => {
+      showTr = false;
+      $("translate").textContent = "翻译当前页";
+      render();
+    };
+    $("translate").onclick = async () => {
+      if (showTr) {
+        showTr = false;
+        render();
+        $("translate").textContent = "翻译当前页";
+        return;
+      }
+      if (!window.Translator) {
+        dialog(
+          "此浏览器未提供本地翻译",
+          '<p>请使用支持 Translator API 的新版桌面 Chrome，下载相应语言包后再试。也可在下方粘贴由本机翻译软件处理的译文。</p><p>原文不会发往在线翻译服务。</p><button onclick="manualTranslation()">录入当前页译文</button>',
+        );
+        return;
+      }
+      let direction = $("direction").value,
+        gen = epoch,
+        selected = [...current],
+        view = mode;
+      $("translate").disabled = true;
+      try {
+        if (lang !== direction || !engine) {
+          $("translate").textContent = "准备本地语言包…";
+          let settings =
+            direction === "en"
+              ? { sourceLanguage: "en", targetLanguage: "zh" }
+              : { sourceLanguage: "zh", targetLanguage: "en" };
+          let ac = new AbortController(),
+            timeout = setTimeout(() => ac.abort(), 90000);
+          try {
+            engine = await Promise.race([
+              Translator.create({
+                ...settings,
+                signal: ac.signal,
+                monitor(m) {
+                  m.addEventListener("downloadprogress", (e) => {
+                    $("translate").textContent =
+                      "下载语言包 " + Math.round(100 * e.loaded) + "%";
+                  });
+                },
+              }),
+              new Promise((_, reject) =>
+                ac.signal.addEventListener("abort", () =>
+                  reject(
+                    Error("语言包未就绪，请在桌面 Chrome 中检查本地翻译功能。"),
+                  ),
+                ),
+              ),
+            ]);
+            lang = direction;
+          } finally {
+            clearTimeout(timeout);
+          }
+        }
+        for (let r of selected)
+          for (let k of view) {
+            if (gen !== epoch) return;
+            let s = r[k],
+              key = direction + s;
+            if (!s || trCache.has(key)) continue;
+            $("translate").textContent = "正在翻译 " + r.loc;
+            let result = [];
+            for (let part of s.match(/[\s\S]{1,1600}/gu) || [])
+              result.push(await engine.translate(part));
+            if (gen !== epoch) return;
+            trCache.set(key, result.join(" "));
+          }
+        showTr = true;
+        render();
+      } catch (e) {
+        dialog(
+          "本地翻译暂不可用",
+          "<p>" +
+            esc(e.message) +
+            '</p><button onclick="manualTranslation()">录入当前页译文</button>',
+        );
+      } finally {
+        $("translate").disabled = false;
+        $("translate").textContent = showTr ? "隐藏译文" : "翻译当前页";
+      }
+    };
+    function manualTranslation() {
+      dialog(
+        "录入参考译文 · 仅本次显示",
+        current
+          .map((r) =>
+            Array.from(mode, (k) =>
+              r[k]
+                ? "<p>" +
+                  esc(r.loc) +
+                  " " +
+                  labels[k] +
+                  " · " +
+                  esc(r[k]) +
+                  '</p><textarea id="mt' +
+                  r.i +
+                  k +
+                  '">' +
+                  esc(trCache.get($("direction").value + r[k])) +
+                  "</textarea>"
+                : "",
+            ).join(""),
+          )
+          .join("") + '<button onclick="applyTr()">显示译文</button>',
+      );
+    }
+    function applyTr() {
+      for (let r of current)
+        for (let k of mode) {
+          let v = $("mt" + r.i + k)?.value;
+          if (v) trCache.set($("direction").value + r[k], v);
+        }
+      showTr = true;
+      $("translate").textContent = "隐藏译文";
+      $("modal").close();
+      render();
+    }
+
+    $("help").onclick = () =>
+      dialog(
+        "Reviplyx · 叠稿映读",
+        `
+<h3>01　打开文档</h3><p>拖入一个保留修订的 .docx 文件（最多 50 MB）。示例中的两位编辑已分组，自己的文档需手动分组。</p>
+<h3>02　还原文本</h3><p>将作者分到 A 组、B 组或共同基线。未分组的改动不会进入两组版本。独立还原适用于同时改稿，先后改稿请选择相应顺序。原始版本拒绝所有修订，综合版本接受全部修订。</p>
+<h3>03　查看差异</h3><p>切换并排或三方视图，展开段落查看修订和原始批注。编号仅供定位，交叉、嵌套和移动修订请回查原文。</p>
+<h3>04　导出</h3><p>Word 包含当前筛选的所有页。Excel 仅列出筛选中的差异及复核项，并另附全部原始批注。导出文件可能包含作者姓名、文件名及备注，分享前请检查。</p>
+<p>切换文件或关闭页面会清空分组、备注和译文。翻译不随报表导出。自动翻译需浏览器支持，首次使用可能下载语言包。</p>`,
+      );
+
+    $("demo").click();
+  </script>
+</html>
