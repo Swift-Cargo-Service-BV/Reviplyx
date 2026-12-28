@@ -1,5 +1,13 @@
 # Reviplyx · 叠稿映读
 
+## [⬇ Download Reviplyx.html · 直接下载 HTML 单文件](https://github.com/Swift-Cargo-Service-BV/Reviplyx/releases/download/v1.0.0/Reviplyx.html)
+
+**You only need Reviplyx.html.** Double-click the downloaded file to open it in your desktop browser. No Python installation, environment setup, or ZIP download is required.
+
+**只需下载 Reviplyx.html 一个文件。** 双击即可在桌面浏览器中使用，无需安装 Python、配置任何运行环境或下载 ZIP 压缩包。
+
+---
+
 **Compare two groups of tracked changes in one Word document, locally.**  
 把一份 Word 文档中的多位修订者分成两组，并排阅读每组改完后的段落。
 
@@ -7,7 +15,7 @@
 
 ## Try it in a minute
 
-Download **Reviplyx.html** using GitHub’s raw file download button and open the saved file in a recent desktop browser. The interface is in Simplified Chinese. No build, account, or server is required.
+The interface is in Simplified Chinese. The sample opens automatically.
 
 The built-in workshop plan has two editors. One changes the start time, the other changes the duration. Select **三方对比** to see how each edit reads in context.
 
@@ -24,7 +32,7 @@ The Word report covers all filtered pages. Excel includes differences and flagge
 
 ## 中文说明
 
-适合多人协作修改的方案、手册、论文或其他文稿。双击本地保存的 **Reviplyx.html** 即可试用。也可以在项目目录运行 `python local.py`，浏览器会打开仅本机可用的页面。按 Ctrl+C 停止服务。
+适合多人协作修改的方案、手册、论文或其他文稿。打开文件后即可体验内置示例。
 
 - **看修改结果**　打开一份带修订的 Word 文件，手动分配作者。两组分别改稿时选“独立还原”，接续改稿时按实际先后选择顺序。
 - **看修改过程**　选择“三方对比”查看原文和两组结果。展开段落可查作者、插入、删除和原文批注。“综合版本”接受全部修订，包括未分组作者的改动。
@@ -40,6 +48,12 @@ Use one DOCX up to 50 MB. This tool cannot compare two independent files or reco
 仅支持一份不超过 50 MB 的 DOCX。已接受的修订无法逆推。编号、移动、交叉修订、嵌套修订及段落标记可能无法完整还原，请以原件为准。
 
 ## Contributing
+
+Optional for development only · 仅供开发时选用
+
+Run `python local.py` to serve the page on localhost. Press Ctrl+C to stop.
+
+如需在本机启动开发服务器，可运行 `python local.py`，按 Ctrl+C 停止。
 
 Edit the inline CSS and JavaScript in [Reviplyx.html](Reviplyx.html). Open the sample and check for two authors, twelve changes and four differing paragraphs. Test both export buttons. Please use synthetic examples in issue reports.
 
